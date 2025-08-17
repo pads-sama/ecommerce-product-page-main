@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- displays site properly based on user's device -->
+
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="32x32"
+      href="./images/favicon-32x32.png"
+    />
+    <link rel="stylesheet" href="style.css" />
+
+    <title>Frontend Mentor | E-commerce product page</title>
+
+    <!-- Feel free to remove these styles or customise in your own stylesheet 👍 -->
+    <style>
+      .attribution {
+        font-size: 11px;
+        text-align: center;
+      }
+      .attribution a {
+        color: hsl(228, 45%, 44%);
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <img src="./images/logo.svg" alt="Sneaker Company Logo" class="logo" />
+      <nav class="nav-bar">
+        <ul class="nav-menu">
+          <li class="nav-links"><a href="#">Collections</a></li>
+          <li class="nav-links"><a href="#">Men</a></li>
+          <li class="nav-links"><a href="#">Women</a></li>
+          <li class="nav-links"><a href="#">About</a></li>
+          <li class="nav-links"><a href="#">Contact</a></li>
+        </ul>
+        <div class="profile">
+          <button class="cart">
+            <img
+              src="./images/icon-cart.svg"
+              alt="Cart Icon"
+              class="cart-icon"
+            />
+            <span class="cart-count">0</span>
+          </button>
+          <img
+            src="./images/image-avatar.png"
+            alt="User Avatar"
+            class="user-avatar"
+          />
+        </div>
+      </nav>
+    </header>
+    <main>
+      <article class="product-images">
+        <div class="main-image">
+          <img
+            src="./images/image-product-1.jpg"
+            alt="Sneaker Image 1"
+            class="selected-image"
+          />
+        </div>
+        <div class="image-gallery"></div>
+      </article>
+      <article class="product-description">
+        <h5 class="product-title">SNEAKER COMPANY</h5>
+        <h1 class="product-name">Fall Limited Edition Sneakers</h1>
+        <p class="product-details">
+          These low-profile sneakers are your perfect casual wear companion.
+          Featuring a durable rubber outer sole, they’ll withstand everything
+          the weather can offer.
+        </p>
+        <div class="product-price">
+          <span class="current-price">$125.00</span>
+          <span class="discount">50%</span>
+          <p class="original-price">$250.00</p>
+        </div>
+        <em id="stock-notice"></em>
+        <div class="add-to-cart">
+          <div class="add-quantity">
+            <button id="add-quantity-button" class="minus">
+              <img src="./images/icon-minus.svg" alt="minus icon" />
+            </button>
+            <span class="quantity"></span>
+            <button id="add-quantity-button" class="plus">
+              <img src="./images/icon-plus.svg" alt="plus icon" />
+            </button>
+          </div>
+          <button class="add-to-cart-button">
+            <img
+              src="./images/icon-cart.svg"
+              alt="Cart Icon"
+              class="add-to-cart-icon"
+            />
+            <span class="add-to-cart-text">Add to cart</span>
+          </button>
+        </div>
+      </article>
+    </main>
+
+    <footer class="attribution">
+      Challenge by
+      <a href="https://www.frontendmentor.io?ref=challenge" target="_blank"
+        >Frontend Mentor</a
+      >. Coded by <a href="#">Juan Carlos Padillo</a>.
+    </footer>
+    <script src="./main.js"></script>
+  </body>
+</html>
