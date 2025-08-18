@@ -94,12 +94,13 @@ images.forEach(image => {
 })
 
 function renderImages(name, alt, id) {
-    html += `<div class="image-active" >
+    html += `<div class='image-container' >
+                <div class='overlay'></div>
                 <img
-                    src="./images/${name}"
+                    src='./images/${name}'
                     alt="${alt}"
-                    class="product-image"
-                    data-id="${id}"
+                    class='product-image'
+                    data-id='${id}'
                 />
             </div>`;
 
@@ -107,30 +108,40 @@ function renderImages(name, alt, id) {
 }
 
 const productImage = document.querySelectorAll('.product-image')
-const productImageContainer = document.querySelectorAll('.image-active')
-// console.log(selectedImage.src)
+const productImageContainer = document.querySelectorAll('.image-container')
 
-let currentImage = selectedImage.src;
+// productImage.forEach((image) => {
+//     image.addEventListener('click', () => {
+//         selectedImage.src = image.src;
 
-for (let i = 0; i < productImage.length; i++) {
-    productImage[i].addEventListener('click', () => {
-        currentImage = productImage[i];
-        for (let j = 0; j < productImageContainer.length; j++) {
-            productImageContainer[j].classList.add('active')
-        }
-        selectedImage.src = currentImage.src;
-    });
-}
+//         document.querySelectorAll('.overlay').forEach(o => o.classList.remove('active-overlay'))
 
+//         const container = image.closest('.image-container');
+//         const overlay = container.querySelector('.overlay');
+//         overlay.classList.add('active-overlay');
+//     });
+// })
+
+clickableImages.addEventListener('click', e => {
+    if (e.target.classList.contains('product-image')) {
+        selectedImage.src = e.target.src;
+
+        document.querySelectorAll('.overlay').forEach(o => o.classList.remove('active-overlay'))
+
+        e.target.closest('.image-container')
+            .querySelector('.overlay')
+            .classList.add('active-overlay')
+    }
+})
 
 /*
 steps:
 
-    when user click on the image the main image should update according
-    to what image has been clicked
+   the overlay will only appear to an active or selected image
 
-    should be able to get which image was clicked and store it in a variable
+   loop through the container and set the class active to overlay based on
+   which is selected
 
-    update teh value on main image with the selected iamges
+   ccheck if the container has the active image based on 
 
 */
