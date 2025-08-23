@@ -201,6 +201,84 @@ main {
 
 /* modal */
 
+.modal {
+    width: 100%;
+    height: calc(100dvh + 150px);
+    background-color: rgba(0, 0, 0, 0.8);
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 99;
+
+    display: flex;
+    justify-content: center;
+    align-items: start;
+
+    padding: 5rem;
+}
+
+.modal .modal-content {
+    width: 50%;
+    /* height: 100%; */
+    background-color: white;
+    /* overflow: hidden; */
+
+    display: grid;
+    grid-template-rows: 30px 1fr 100px;
+}
+
+.modal .modal-content,
+.close {}
+
+.modal .modal-content .modal-main-image-container {
+    border: 2px solid red;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+.modal .modal-content .modal-main-image-container button {
+    position: absolute;
+}
+
+.modal .modal-content .modal-main-image-container .btn-prev {
+    left: 0;
+}
+
+.modal .modal-content .modal-main-image-container .btn-next {
+    right: 0;
+}
+
+.modal .modal-content .modal-main-image-container img {
+    width: 70%;
+    height: 100%;
+}
+
+.modal .modal-content .modal-thumbnails-container {
+    height: 100%;
+    width: 65%;
+    border: 3px solid blue;
+    justify-self: center;
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+
+}
+
+.modal .modal-content .modal-thumbnails-container .modal-thumbnails-content {
+    height: 80px;
+    width: 80px;
+}
+
+.modal .modal-content .modal-thumbnails-container .modal-thumbnails-content img {
+    height: 80px;
+    width: 80px;
+}
+
+
+
+
 
 
 /* modal end */
