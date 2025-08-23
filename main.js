@@ -88,6 +88,10 @@ const images = [{
 const clickableImages = document.querySelector('.image-gallery');
 const selectedImage = document.querySelector('.selected-image');
 
+selectedImage.addEventListener('click', e => {
+    console.log(e.target.src)
+})
+
 let html = '';
 images.forEach(image => {
     renderImages(image.name, image.alt, image.id)
@@ -107,21 +111,7 @@ function renderImages(name, alt, id) {
     clickableImages.innerHTML = html;
 }
 
-const productImage = document.querySelectorAll('.product-image')
-const productImageContainer = document.querySelectorAll('.image-container')
-
-// productImage.forEach((image) => {
-//     image.addEventListener('click', () => {
-//         selectedImage.src = image.src;
-
-//         document.querySelectorAll('.overlay').forEach(o => o.classList.remove('active-overlay'))
-
-//         const container = image.closest('.image-container');
-//         const overlay = container.querySelector('.overlay');
-//         overlay.classList.add('active-overlay');
-//     });
-// })
-
+// display the image to main image
 clickableImages.addEventListener('click', e => {
     if (e.target.classList.contains('product-image')) {
         selectedImage.src = e.target.src;
@@ -134,14 +124,3 @@ clickableImages.addEventListener('click', e => {
     }
 })
 
-/*
-steps:
-
-   the overlay will only appear to an active or selected image
-
-   loop through the container and set the class active to overlay based on
-   which is selected
-
-   ccheck if the container has the active image based on 
-
-*/
