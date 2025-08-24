@@ -32,7 +32,11 @@
         <button class="menu-icon">
           <img src="./images/icon-menu.svg" alt="" />
         </button>
-        <img src="./images/logo.svg" alt="Sneaker Company Logo" class="logo" />
+        <img
+          src="./images/logo.svg"
+          alt="Sneaker Company Logo"
+          class="logo-img"
+        />
       </div>
       <nav class="nav-bar">
         <ul class="nav-menu">
@@ -108,9 +112,15 @@
       </div>
       <article>
         <div class="product-image-container">
+          <button class="btn-prev">
+            <img src="./images/icon-previous.svg" alt="" />
+          </button>
           <div class="main-image">
             <img src="./images/image-product-1.jpg" alt="image 1" />
           </div>
+          <button class="btn-next">
+            <img src="./images/icon-next.svg" alt="" />
+          </button>
           <div class="thumbnails-container">
             <div class="thumbnails-content">
               <div class="overlay"></div>
@@ -152,8 +162,10 @@
           the weather can offer.
         </p>
         <div class="product-price">
-          <span class="current-price">$125.00</span>
-          <span class="discount">50%</span>
+          <div>
+            <span class="current-price">$125.00</span>
+            <span class="discount">50%</span>
+          </div>
           <p class="original-price">$250.00</p>
         </div>
         <em id="stock-notice"></em>
@@ -178,6 +190,18 @@
         </div>
       </article>
     </main>
+    <aside>
+      <div class="sidebar-container">
+        <button><img src="./images/icon-close.svg" alt="" /></button>
+        <ul class="sidebar-menu">
+          <li class="nav-links"><a href="#">Collections</a></li>
+          <li class="nav-links"><a href="#">Men</a></li>
+          <li class="nav-links"><a href="#">Women</a></li>
+          <li class="nav-links"><a href="#">About</a></li>
+          <li class="nav-links"><a href="#">Contact</a></li>
+        </ul>
+      </div>
+    </aside>
 
     <!-- <script type="module" src="./data/images.js"></script> -->
     <!-- <script src="./main.js"></script> -->
