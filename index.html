@@ -55,58 +55,65 @@
       </nav>
     </header>
     <main>
-      <article>
-        <div class="modal">
-          <div class="modal-content">
-            <button class="close">
-              <img src="./images/icon-close.svg" alt="close icon" />
+      <div class="modal">
+        <div class="modal-content">
+          <button class="close">
+            <img src="./images/icon-close.svg" alt="close icon" />
+          </button>
+          <div class="modal-main-image-container">
+            <button class="btn-prev">
+              <img src="./images/icon-previous.svg" alt="" />
             </button>
-            <div class="modal-main-image-container">
-              <button class="btn-prev">
-                <img src="./images/icon-previous.svg" alt="" />
-              </button>
-              <img src="./images/image-product-1.jpg" alt="" />
-              <button class="btn-next">
-                <img src="./images/icon-next.svg" alt="" />
-              </button>
+            <img src="./images/image-product-1.jpg" alt="" />
+            <button class="btn-next">
+              <img src="./images/icon-next.svg" alt="" />
+            </button>
+          </div>
+          <div class="modal-thumbnails-container">
+            <div class="modal-thumbnails-content">
+              <div class="overlay"></div>
+              <img
+                src="./images/image-product-1-thumbnail.jpg"
+                alt="product-1 thumbnail"
+              />
             </div>
-            <div class="modal-thumbnails-container">
-              <div class="modal-thumbnails-content">
-                <div class="overlay"></div>
-                <img
-                  src="./images/image-product-2-thumbnail.jpg"
-                  alt="product-1 thumbnail"
-                />
-              </div>
-              <div class="modal-thumbnails-content">
-                <div class="overlay"></div>
-                <img
-                  src="./images/image-product-3-thumbnail.jpg"
-                  alt="product-1 thumbnail"
-                />
-              </div>
-              <div class="modal-thumbnails-content">
-                <div class="overlay"></div>
-                <img
-                  src="./images/image-product-4-thumbnail.jpg"
-                  alt="product-1 thumbnail"
-                />
-              </div>
-              <div class="modal-thumbnails-content">
-                <div class="overlay"></div>
-                <img
-                  src="./images/image-product-4-thumbnail.jpg"
-                  alt="product-1 thumbnail"
-                />
-              </div>
+            <div class="modal-thumbnails-content">
+              <div class="overlay"></div>
+              <img
+                src="./images/image-product-2-thumbnail.jpg"
+                alt="product-1 thumbnail"
+              />
+            </div>
+            <div class="modal-thumbnails-content">
+              <div class="overlay"></div>
+              <img
+                src="./images/image-product-3-thumbnail.jpg"
+                alt="product-1 thumbnail"
+              />
+            </div>
+            <div class="modal-thumbnails-content">
+              <div class="overlay"></div>
+              <img
+                src="./images/image-product-4-thumbnail.jpg"
+                alt="product-1 thumbnail"
+              />
             </div>
           </div>
         </div>
+      </div>
+      <article>
         <div class="product-image-container">
           <div class="main-image">
             <img src="./images/image-product-1.jpg" alt="image 1" />
           </div>
           <div class="thumbnails-container">
+            <div class="thumbnails-content">
+              <div class="overlay"></div>
+              <img
+                src="./images/image-product-1-thumbnail.jpg"
+                alt="product-1 thumbnail"
+              />
+            </div>
             <div class="thumbnails-content">
               <div class="overlay"></div>
               <img
@@ -118,13 +125,6 @@
               <div class="overlay"></div>
               <img
                 src="./images/image-product-3-thumbnail.jpg"
-                alt="product-1 thumbnail"
-              />
-            </div>
-            <div class="thumbnails-content">
-              <div class="overlay"></div>
-              <img
-                src="./images/image-product-4-thumbnail.jpg"
                 alt="product-1 thumbnail"
               />
             </div>
@@ -157,7 +157,7 @@
             <button id="add-quantity-button" class="minus">
               <img src="./images/icon-minus.svg" alt="minus icon" />
             </button>
-            <span class="quantity"></span>
+            <span class="quantity">0</span>
             <button id="add-quantity-button" class="plus">
               <img src="./images/icon-plus.svg" alt="plus icon" />
             </button>
