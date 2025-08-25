@@ -39,6 +39,7 @@ header .logo {
     display: flex;
     align-items: center;
     justify-content: center;
+    position: relative;
 }
 
 header .logo .menu-icon {
@@ -99,6 +100,89 @@ nav ul li a:hover {
     align-items: center;
 
     transition: all .5s ease-in-out;
+}
+
+header .cart-container {
+    position: absolute;
+    right: 5rem;
+    top: 6rem;
+
+    width: 400px;
+    min-height: 240px;
+    display: none;
+    flex-direction: column;
+    background-color: #fff;
+    border-radius: 10px;
+    box-shadow: 0px 14px 32px -16px rgba(0, 0, 0, 0.75);
+    -webkit-box-shadow: 0px 14px 32px -16px rgba(0, 0, 0, 0.75);
+    -moz-box-shadow: 0px 14px 32px -16px rgba(0, 0, 0, 0.75);
+}
+
+header .cart-container .cart-header {
+    padding: 1rem;
+    border-bottom: 2px solid var(--secondary-color);
+}
+
+header .cart-container .cart-item {
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 100%;
+    gap: 1rem;
+}
+
+header .cart-container .cart-item .cart-item-content {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+header .cart-container .cart-item .cart-thumbnail {
+    width: 70px;
+    height: 70px;
+    border-radius: 10px;
+}
+
+header .cart-container .cart-item .cart-item-details {
+    line-height: 1.5;
+}
+
+header .cart-container .cart-item .cart-delete-item {
+    width: 40px;
+    height: 40px;
+    border: none;
+    background-color: transparent;
+    cursor: pointer;
+    border-radius: 10px;
+
+    transition: all 0.3s ease-in-out;
+}
+
+header .cart-container .cart-item .cart-delete-item:hover {
+    background-color: var(--primary-color);
+}
+
+header .cart-container .checkout-btn {
+    background-color: var(--primary-color);
+    color: var(--hover-color);
+    border: none;
+    width: 100%;
+    height: 50px;
+    margin: 0 auto;
+    border-radius: 10px;
+    font-weight: 700;
+    font-size: 1rem;
+    cursor: pointer;
+    margin-bottom: 1rem;
+
+    transition: all 0.3s ease-in-out;
+}
+
+header .cart-container .checkout-btn:hover {
+    background-color: hsl(25, 85%, 72%);
 }
 
 .profile {
@@ -600,6 +684,23 @@ aside .sidebar-container button:hover {
     .user-avatar {
         width: 30px;
         height: 30px;
+    }
+
+    header .cart-container {
+        width: 95%;
+        top: 4rem;
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: 100;
+    }
+
+    header .cart-container .cart-item .cart-item-content {
+        justify-content: start;
+        gap: 1rem;
+    }
+
+    header .cart-container .cart-item .cart-delete-item {
+        justify-self: end;
     }
 
     main {
