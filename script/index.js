@@ -1,3 +1,4 @@
+import { product } from "../data/product.js";
 const quantity = document.querySelector('.quantity')
 
 let quantityHTML = 0;
