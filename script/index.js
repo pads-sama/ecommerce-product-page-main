@@ -88,12 +88,107 @@ function carousel(index) {
         }
     })
 }
+
 carousel(0);
+const imgContainer = document.querySelector('.image-container');
+
+imgContainer.querySelector('.btn-prev').addEventListener('click', () => {
+    currentIndex = (currentIndex - 1 + slides.length) % slides.length;
+
+    document.querySelectorAll('.overlay').forEach(o => o.classList.remove('active-overlay'))
+
+    document.querySelector(`.thumbnail-image[data-id='${currentIndex + 1}']`)
+        .closest('.thumbnails-content')
+        .querySelector('.overlay')
+        .classList.add('active-overlay')
+
+    carousel(currentIndex);
+})
+
+
+imgContainer.querySelector('.btn-next').addEventListener('click', () => {
+    currentIndex = (currentIndex + 1) % slides.length;
+
+    document.querySelectorAll('.overlay').forEach(o => o.classList.remove('active-overlay'))
+
+    document.querySelector(`.thumbnail-image[data-id='${currentIndex + 1}']`)
+        .closest('.thumbnails-content')
+        .querySelector('.overlay')
+        .classList.add('active-overlay')
+
+    carousel(currentIndex);
+})
+
+
 
 
 //open modal
+const modal = document.querySelector('.modal')
 slides.forEach(slide => {
     slide.addEventListener('click', () => {
-        document.querySelector('.modal').style.display = 'flex'
+        modal.style.display = 'flex'
+        carouselModal(0);
+    });
+})
+//close modal
+modal.addEventListener('click', (e) => {
+    if (e.target.closest('.close') || e.target === modal) {
+        modal.style.display = 'none'
+    }
+})
+
+// image carousel
+const modalSlides = document.querySelectorAll('.modal-selected-image')
+let mocalCurrentIndex = 0;
+// / make the thumbnail images change the main image when clicked
+document.querySelector('.modal-thumbnails-container')
+    .addEventListener('click', (e) => {
+        if (e.target.closest('.modal-thumbnail-image')) {
+            const id = e.target.closest('.modal-thumbnail-image').dataset.id;
+            mocalCurrentIndex = (id - 1) % modalSlides.length;
+
+            document.querySelectorAll('.modal-overlay').forEach(o => o.classList.remove('modal-active-overlay'))
+
+            e.target.closest('.modal-thumbnails-content')
+                .querySelector('.modal-overlay')
+                .classList.add('modal-active-overlay')
+
+            carouselModal(mocalCurrentIndex);
+        }
+
     })
+
+function carouselModal(index) {
+    document.querySelectorAll('.modal-selected-image')
+    modalSlides.forEach((image, i) => {
+        image.classList.remove('active');
+        if (i === index) {
+            image.classList.add('active');
+        }
+    })
+}
+
+modal.querySelector('.js-btn-prev').addEventListener('click', () => {
+    mocalCurrentIndex = (mocalCurrentIndex - 1 + modalSlides.length) % modalSlides.length;
+    document.querySelectorAll('.modal-overlay').forEach(o => o.classList.remove('modal-active-overlay'))
+
+    document.querySelector(`.modal-thumbnail-image[data-id='${mocalCurrentIndex + 1}']`)
+        .closest('.modal-thumbnails-content')
+        .querySelector('.modal-overlay')
+        .classList.add('modal-active-overlay')
+
+
+    carouselModal(mocalCurrentIndex);
+
+})
+modal.querySelector('.js-btn-next').addEventListener('click', () => {
+    mocalCurrentIndex = (mocalCurrentIndex + 1) % modalSlides.length;
+    document.querySelectorAll('.modal-overlay').forEach(o => o.classList.remove('modal-active-overlay'))
+
+    document.querySelector(`.modal-thumbnail-image[data-id='${mocalCurrentIndex + 1}']`)
+        .closest('.modal-thumbnails-content')
+        .querySelector('.modal-overlay')
+        .classList.add('modal-active-overlay')
+
+    carouselModal(mocalCurrentIndex);
 })

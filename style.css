@@ -285,7 +285,6 @@ main {
     overflow: hidden;
     border-radius: 10px;
 
-    border: 2px solid var(--secondary-color);
     position: relative;
 }
 
@@ -382,7 +381,9 @@ main {
 
 .modal .modal-content .modal-main-image-container {
     width: 100%;
-
+    display: flex;
+    align-items: center;
+    justify-content: start;
     position: relative;
 }
 
@@ -422,10 +423,14 @@ main {
     right: -1.2rem;
 }
 
-.modal .modal-content .modal-main-image-container img {
+.modal .modal-content .modal-main-image-container .modal-selected-image {
     width: 100%;
-    height: 100%;
     border-radius: 10px;
+    display: none;
+}
+
+.modal .modal-content .modal-main-image-container .modal-selected-image.active {
+    display: flex;
 }
 
 .modal .modal-content .modal-thumbnails-container {
@@ -451,7 +456,7 @@ main {
     border-radius: 10px;
 }
 
-/* .modal .modal-content .modal-thumbnails-container .modal-thumbnails-content .overlay {
+.modal .modal-content .modal-thumbnails-container .modal-thumbnails-content .modal-overlay.modal-active-overlay {
     position: absolute;
     background-color: #fff;
     height: 100%;
@@ -460,7 +465,7 @@ main {
     opacity: .8;
     border-radius: 10px;
     border: 2px solid var(--primary-color);
-} */
+}
 
 
 /* modal end */
@@ -721,6 +726,10 @@ aside .sidebar-container button:hover {
         grid-template-columns: auto;
         grid-template-rows: auto;
         height: 100%;
+    }
+
+    .modal {
+        display: none !important;
     }
 
     header nav ul {
