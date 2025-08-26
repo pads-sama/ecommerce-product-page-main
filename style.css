@@ -277,16 +277,26 @@ main {
 }
 
 .product-image-container .main-image {
-    width: 100%;
+    width: 75%;
 
     display: flex;
     align-items: center;
-    justify-content: center;
+    justify-content: start;
+    overflow: hidden;
+    border-radius: 10px;
+
+    border: 2px solid var(--secondary-color);
+    position: relative;
 }
 
 .product-image-container .main-image img {
-    width: 75%;
+    width: 100%;
     border-radius: 10px;
+    display: none;
+}
+
+.product-image-container .main-image img.active {
+    display: block;
 }
 
 .product-image-container .thumbnails-container {
@@ -306,7 +316,7 @@ main {
     overflow: hidden;
 }
 
-/* .product-image-container .thumbnails-container .overlay {
+.product-image-container .thumbnails-container .overlay.active-overlay {
     position: absolute;
     background-color: #fff;
     height: 100%;
@@ -315,7 +325,7 @@ main {
     opacity: .8;
     border-radius: 10px;
     border: 2px solid var(--primary-color);
-} */
+}
 
 .product-image-container .thumbnails-container .thumbnails-content img {
     height: 80px;
@@ -651,8 +661,12 @@ aside .sidebar-container button:hover {
         height: 100%;
     }
 
+    .product-image-container .main-image {
+        width: 100%;
+    }
+
     .product-image-container .main-image img {
-        width: 90%;
+        width: 100%;
     }
 
     .product-image-container .thumbnails-container {
@@ -737,6 +751,7 @@ aside .sidebar-container button:hover {
 
     .product-image-container button {
         display: flex;
+        z-index: 999;
     }
 
     .product-image-container .btn-prev {

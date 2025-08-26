@@ -59,4 +59,41 @@ document.querySelector('.add-to-cart-button').addEventListener('click', () => {
 
 })
 
+// image carousel
+const slides = document.querySelectorAll('.selected-image')
+let currentIndex = 0;
+// / make the thumbnail images change the main image when clicked
+document.querySelector('.thumbnails-container')
+    .addEventListener('click', (e) => {
+        if (e.target.closest('.thumbnail-image')) {
+            const id = e.target.closest('.thumbnail-image').dataset.id;
+            currentIndex = (id - 1) % slides.length;
 
+            document.querySelectorAll('.overlay').forEach(o => o.classList.remove('active-overlay'))
+
+            e.target.closest('.thumbnails-content')
+                .querySelector('.overlay')
+                .classList.add('active-overlay')
+
+            carousel(currentIndex);
+        }
+    })
+
+function carousel(index) {
+    document.querySelectorAll('.selected-image')
+    slides.forEach((image, i) => {
+        image.classList.remove('active');
+        if (i === index) {
+            image.classList.add('active');
+        }
+    })
+}
+carousel(0);
+
+
+//open modal
+slides.forEach(slide => {
+    slide.addEventListener('click', () => {
+        document.querySelector('.modal').style.display = 'flex'
+    })
+})
