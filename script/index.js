@@ -192,3 +192,14 @@ modal.querySelector('.js-btn-next').addEventListener('click', () => {
 
     carouselModal(mocalCurrentIndex);
 })
+
+
+
+// show cart items
+const cartBtn = document.querySelector('.cart');
+
+cartBtn.addEventListener('click', () => {
+    document.querySelector('.cart-container').classList.toggle('show');
+    renderCartItems();
+})
+

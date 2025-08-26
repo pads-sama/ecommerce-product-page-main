@@ -118,6 +118,10 @@ header .cart-container {
     -moz-box-shadow: 0px 14px 32px -16px rgba(0, 0, 0, 0.75);
 }
 
+header .cart-container.show {
+    display: flex;
+}
+
 header .cart-container .cart-header {
     padding: 1rem;
     border-bottom: 2px solid var(--secondary-color);
