@@ -11,6 +11,10 @@ let cart = [{
     quantity: 0
 }]
 
+if (quantity.textContent === '0') {
+    document.querySelector('.add-to-cart-button').disabled = true;
+}
+
 document.querySelector('.add-quantity').addEventListener('click', (e) => {
     if (e.target.closest('.minus')) {
         if (quantityHTML !== 0) {
@@ -18,10 +22,18 @@ document.querySelector('.add-quantity').addEventListener('click', (e) => {
         }
     } else if (e.target.closest('.plus')) {
         quantityHTML += 1;
+        document.querySelector('.add-to-cart-button').disabled = false;
     }
 
     quantity.textContent = quantityHTML;
 })
+
+
+// if (quantity.textContent === '0') {
+//     document.querySelector('.add-to-cart-button').disabled = true;
+// } else {
+//     document.querySelector('.add-to-cart-button').disabled = false;
+// }
 
 if (cart[0].quantity === 0) {
     cartCountHMTL.style.display = 'none'
@@ -30,6 +42,9 @@ if (cart[0].quantity === 0) {
     cartCountHMTL.textContent = cart[0].quantity
 }
 
+
+
+// add to cart
 document.querySelector('.add-to-cart-button').addEventListener('click', () => {
     const productId = document.querySelector('.add-to-cart-button').dataset.productId;
 
@@ -56,6 +71,9 @@ document.querySelector('.add-to-cart-button').addEventListener('click', () => {
         cartCountHMTL.style.display = 'flex'
         cartCountHMTL.textContent = cart[0].quantity
     }
+
+    renderCartItems();
+    showNotif();
 
 })
 
@@ -194,12 +212,85 @@ modal.querySelector('.js-btn-next').addEventListener('click', () => {
 })
 
 
+// show notif when added to cart
+const notif = document.querySelector('.notif');
+
+function showNotif() {
+    notif.style.display = 'flex';
+    setTimeout(() => {
+        notif.style.display = 'none';
+    }, 2000);
+}
+
 
 // show cart items
 const cartBtn = document.querySelector('.cart');
+const cartItemsContainer = document.querySelector('.cart-container');
+const cartItem = document.querySelector('.cart-item');
 
 cartBtn.addEventListener('click', () => {
-    document.querySelector('.cart-container').classList.toggle('show');
+    cartItemsContainer.classList.toggle('show');
     renderCartItems();
 })
+
+let totalPrice = 0
+let cartHTML = '';
+function renderCartItems() {
+    if (cart[0].quantity === 0) {
+        cartItem.innerHTML = `<p class="empty-cart">Your cart is empty.</p>`
+        return;
+    }
+
+    const productData = product.find(p => p.id === cart[0].productId)
+
+    totalPrice = ((productData.priceCents / 100) * cart[0].quantity).toFixed(2);
+
+    cartHTML = `
+        <div class="cart-item-content">
+        <img class="cart-thumbnail" src="./images/image-product-1-thumbnail.jpg" alt="">
+        <div class="cart-item-details">
+            <p>Fall Limited Edition Sneakers</p>
+            <p>$${(productData.priceCents / 100).toFixed(2)} x ${cart[0].quantity} <strong>$${(computeTotalWithDiscount(productData.priceCents, cart[0].quantity)).toFixed(2)}</strong></p>
+            <small><em>50% off has been applied</em></small>
+        </div>
+        <button class="cart-delete-item" ><img src="./images/icon-delete.svg" alt=""></button>
+        </div>
+        <button class="checkout-btn">Checkout</button>
+    `
+
+    cartItem.innerHTML = cartHTML;
+}
+
+
+function computeTotalWithDiscount(product, quantity) {
+    let price = product / 100;
+
+    if (quantity > 1) {
+        return (price * 0.5) + ((quantity - 1) * price);
+        // (250 * 0.5) + ((3 - 1) * 250);
+
+    } else {
+        return price * 0.5
+    }
+}
+
+cartItem.addEventListener('click', (e) => {
+    if (e.target.closest('.cart-delete-item')) {
+        deleteCartItem();
+    }
+})
+
+function deleteCartItem() {
+    cart = [{
+        productId: '1',
+        quantity: 0
+    }]
+    quantityHTML = 0;
+    quantity.textContent = quantityHTML;
+    cartItem.innerHTML = `<p class="empty-cart">Your cart is empty.</p>`
+    cartCountHMTL.style.display = 'none'
+
+    document.querySelector('.add-to-cart-button').disabled = true;
+}
+
 
